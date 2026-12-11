@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sr. Masena | Barbearia Clássica</title>
+  <meta name="description" content="Sr. Masena Barbearia Clássica em Pinhais/PR, desde 2011. Barba, cabelo e bigode feitos na régua.">
+  <style>
+    :root {
+      --verde: #2f4a2a;
+      --verde-escuro: #1d2e1a;
+      --dourado: #c9a04a;
+      --dourado-claro: #e8c77a;
+      --preto: #0d0d0d;
+      --branco: #f5f2ea;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Georgia", "Times New Roman", serif;
+      background: var(--preto);
+      color: var(--branco);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    body.carregando { overflow: hidden; }
+    h1, h2, h3 {
+      font-family: "Impact", "Arial Narrow", sans-serif;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 400;
+    }
+    a { color: var(--dourado); text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container { width: 100%; max-width: var(--max); margin: 0 auto; }
+
+    /* ===== Tela de abertura ===== */
+    #abertura {
+      position: fixed; inset: 0; z-index: 100;
+      background: radial-gradient(circle at center, var(--verde-escuro) 0%, var(--preto) 70%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px;
+      transition: opacity .8s ease, visibility .8s ease;
+    }
+    #abertura.sair { opacity: 0; visibility: hidden; }
+    .abertura-logo { position: relative; width: 190px; height: 190px; perspective: 800px; }
+    .abertura-logo img {
+      width: 100%; height: 100%; border-radius: 50%;
+      filter: drop-shadow(0 10px 25px rgba(201,160,74,.35));
+      animation: logoEntra3d 1.5s cubic-bezier(.2,.8,.25,1) both;
+    }
+    .abertura-logo::before, .abertura-logo::after {
+      content: ""; position: absolute; inset: -18px; border-radius: 50%;
+      border: 2px solid transparent; border-top-color: var(--dourado); border-bottom-color: var(--dourado-claro);
+      animation: orbita 1.8s linear infinite;
+    }
+    .abertura-logo::after { inset: -30px; border-top-color: transparent; border-left-color: var(--dourado); border-right-color: var(--dourado); animation: orbita2 2.6s linear infinite; }
+    .abertura-texto {
+      font-family: "Impact", sans-serif; letter-spacing: 8px; color: var(--dourado);
+      font-size: 1rem; opacity: 0; animation: sobe .8s .5s ease forwards;
+    }
+    .abertura-barra { width: 180px; height: 6px; border-radius: 3px; overflow: hidden; background: #222; }
+    .abertura-barra span {
+      display: block; height: 100%; width: 0;
+      background: repeating-linear-gradient(-45deg, #c8102e 0 6px, #fff 6px 12px, #1f3c88 12px 18px, #fff 18px 24px);
+      animation: carrega 1.6s ease forwards;
+    }
+    @keyframes logoEntra3d {
+      from { transform: rotateY(-540deg) scale(.35); opacity: 0; }
+      60% { opacity: 1; }
+      to { transform: rotateY(0) scale(1); opacity: 1; }
+    }
+    @keyframes orbita { from { transform: rotateX(68deg) rotateZ(0); } to { transform: rotateX(68deg) rotateZ(360deg); } }
+    @keyframes orbita2 { from { transform: rotateY(70deg) rotateZ(0); } to { transform: rotateY(70deg) rotateZ(-360deg); } }
+    @keyframes carrega { to { width: 100%; } }
+    @keyframes sobe { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+
+    /* ===== Cabeçalho ===== */
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      padding: 18px 6%;
+      background: transparent;
+      transition: background .4s, padding .4s, border-color .4s;
+      border-bottom: 1px solid transparent;
+    }
+    header.rolado {
+      background: rgba(13, 13, 13, 0.94);
+      padding: 10px 6%;
+      border-color: rgba(201, 160, 74, 0.35);
+      backdrop-filter: blur(6px);
+    }
+    .header-inner { max-width: var(--max); margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .brand { display: flex; align-items: center; gap: 12px; color: var(--dourado); font-family: "Impact", sans-serif; letter-spacing: 2px; }
+    .brand { perspective: 400px; }
+    .brand img { width: 48px; height: 48px; border-radius: 50%; transition: transform .8s cubic-bezier(.3,.8,.3,1); }
+    .brand:hover img { transform: rotateY(360deg); }
+    nav a {
+      position: relative; color: var(--branco);
+      margin-left: 24px; font-size: 0.9rem; letter-spacing: 1px; text-transform: uppercase;
+    }
+    nav a::after {
+      content: ""; position: absolute; left: 0; bottom: -4px; height: 2px; width: 100%;
+      background: var(--dourado); transform: scaleX(0); transform-origin: right; transition: transform .3s;
+    }
+    nav a:hover { color: var(--dourado); }
+    nav a:hover::after { transform: scaleX(1); transform-origin: left; }
+
+    /* ===== Hero ===== */
+    .hero {
+      position: relative; min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      text-align: center; padding: 120px 6% 90px; overflow: hidden;
+    }
+    .hero-fundo {
+      position: absolute; inset: -5%;
+      background: url("images/salao.jpg") center / cover no-repeat;
+      animation: zoomLento 22s ease-in-out infinite alternate;
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(180deg, rgba(13,13,13,.82) 0%, rgba(29,46,26,.88) 55%, rgba(13,13,13,1) 100%);
+    }
+    .hero > *:not(.hero-fundo):not(.poste):not(.rolar) { position: relative; z-index: 2; }
+    @keyframes zoomLento { from { transform: scale(1); } to { transform: scale(1.12); } }
+
+    /* Logo 3D (moeda) */
+    .logo-3d {
+      width: min(340px, 72vw); aspect-ratio: 1;
+      margin: 0 auto 34px;
+    }
+    .moeda {
+      position: relative; width: 100%; height: 100%;
+      transform-style: preserve-3d;
+      transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+      transition: transform .25s ease-out;
+    }
+    .moeda img, .moeda .borda, .moeda .luz { position: absolute; inset: 0; border-radius: 50%; }
+    .moeda img {
+      width: 100%; height: 100%;
+      transform: translateZ(14px);
+      border: 3px solid var(--dourado);
+      animation: brilho 3.5s ease-in-out infinite;
+    }
+    /* "espessura" da moeda: camadas douradas atrás do logo */
+    .moeda .borda {
+      background: radial-gradient(circle at 35% 30%, #f1d48a, #a77c2c 55%, #5c4113);
+      box-shadow: 0 30px 60px rgba(0,0,0,.6);
+    }
+    .moeda .borda.b1 { transform: translateZ(9px); }
+    .moeda .borda.b2 { transform: translateZ(4px); }
+    .moeda .borda.b3 { transform: translateZ(-1px); }
+    .moeda .luz {
+      transform: translateZ(15px); pointer-events: none;
+      background: radial-gradient(circle at var(--gx, 30%) var(--gy, 25%), rgba(255,255,255,.38), rgba(255,255,255,0) 45%);
+      mix-blend-mode: overlay;
+    }
+    @keyframes brilho {
+      0%, 100% { box-shadow: 0 0 30px rgba(201,160,74,.25); }
+      50% { box-shadow: 0 0 75px rgba(201,160,74,.6); }
+    }
+    @keyframes flutua {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-14px); }
+    }
+
+    /* Postes de barbeiro 3D */
+    .poste {
+      position: absolute; top: 50%; z-index: 2;
+      display: flex; flex-direction: column; align-items: center;
+      transform: translateY(-50%);
+      filter: drop-shadow(0 15px 25px rgba(0,0,0,.6));
+    }
+    .poste.esq { left: 7%; }
+    .poste.dir { right: 7%; }
+    .poste-topo, .poste-base {
+      background: linear-gradient(90deg, #5a4012, #e8c77a 35%, #c9a04a 55%, #5a4012);
+    }
+    .poste-topo { width: 58px; height: 38px; border-radius: 29px 29px 6px 6px; }
+    .poste-base { width: 58px; height: 22px; border-radius: 4px 4px 10px 10px; }
+    .poste-tubo {
+      position: relative; width: 40px; height: 250px; overflow: hidden;
+      background: repeating-linear-gradient(-45deg, #c8102e 0 10px, #fff 10px 20px, #1f3c88 20px 30px, #fff 30px 40px);
+      background-size: 56.57px 56.57px;
+      animation: girarPoste 1.4s linear infinite;
+    }
+    .poste-tubo::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(90deg, rgba(0,0,0,.65) 0%, rgba(0,0,0,.1) 25%, rgba(255,255,255,.55) 38%, rgba(255,255,255,0) 55%, rgba(0,0,0,.25) 75%, rgba(0,0,0,.7) 100%);
+    }
+    @keyframes girarPoste { to { background-position: 0 -56.57px; } }
+    .hero h1 { font-size: clamp(1.6rem, 4vw, 2.6rem); color: var(--branco); }
+    .hero h1 em { font-style: normal; color: var(--dourado); }
+    .hero p.tagline { color: var(--dourado-claro); font-size: 1.12rem; font-style: italic; max-width: 620px; margin: 12px auto 0; }
+
+    /* Animações de entrada do hero (disparadas após a abertura) */
+    .entra { opacity: 0; transform: translateY(30px); }
+    body.pronto .entra { animation: sobe .9s ease forwards; }
+    body.pronto .entra.d1 { animation-delay: .1s; }
+    body.pronto .entra.d2 { animation-delay: .35s; }
+    body.pronto .entra.d3 { animation-delay: .6s; }
+    body.pronto .entra.d4 { animation-delay: .85s; }
+    body.pronto .logo-3d.entra { animation: logoHero 1.6s cubic-bezier(.2,.8,.25,1) forwards, flutua 6s 1.6s ease-in-out infinite; }
+    @keyframes logoHero {
+      from { opacity: 0; transform: perspective(1000px) rotateY(-360deg) scale(.5); }
+      70% { opacity: 1; }
+      to { opacity: 1; transform: perspective(1000px) rotateY(0) scale(1); }
+    }
+
+    .btn {
+      display: inline-block; margin-top: 30px; padding: 15px 36px;
+      background: var(--dourado); color: var(--preto);
+      font-family: "Impact", sans-serif; letter-spacing: 2px; text-transform: uppercase;
+      border: 2px solid var(--dourado); position: relative; overflow: hidden;
+      transition: color .3s, background .3s, transform .3s;
+    }
+    .btn::before {
+      content: ""; position: absolute; top: 0; left: -120%; width: 60%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent);
+      transform: skewX(-20deg); animation: reflexo 3.2s 2.5s ease-in-out infinite;
+    }
+    @keyframes reflexo { 0% { left: -120%; } 40%, 100% { left: 160%; } }
+    .btn:hover { background: transparent; color: var(--dourado); transform: translateY(-3px); }
+
+    .rolar {
+      position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); z-index: 2;
+      width: 26px; height: 42px; border: 2px solid var(--dourado); border-radius: 14px;
+    }
+    .rolar::after {
+      content: ""; position: absolute; top: 7px; left: 50%; width: 4px; height: 8px; margin-left: -2px;
+      background: var(--dourado); border-radius: 2px; animation: rodinha 1.6s infinite;
+    }
+    @keyframes rodinha { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(14px); } }
+
+    /* Listras de barbeiro animadas */
+    .listras {
+      height: 22px;
+      background: repeating-linear-gradient(-45deg, #c8102e 0 14px, #ffffff 14px 28px, #1f3c88 28px 42px, #ffffff 42px 56px);
+      background-size: 79.2px 79.2px;
+      animation: listra 2.5s linear infinite;
+    }
+    @keyframes listra { to { background-position: 79.2px 0; } }
+
+    section { padding: 100px 6%; }
+    .titulo { text-align: center; margin-bottom: 56px; }
+    .titulo small { display: block; color: var(--dourado-claro); letter-spacing: 4px; font-size: .8rem; text-transform: uppercase; margin-bottom: 8px; }
+    .titulo h2 { color: var(--dourado); font-size: clamp(1.8rem, 3.5vw, 2.4rem); }
+    .titulo span { display: block; width: 0; height: 2px; background: var(--dourado); margin: 14px auto 0; transition: width 1s .3s ease; }
+    .titulo.visivel span { width: 90px; }
+
+    /* ===== Revelar ao rolar ===== */
+    .revelar { opacity: 0; transition: opacity .9s ease, transform .9s cubic-bezier(.2,.8,.2,1); transition-delay: var(--atraso, 0s); }
+    .revelar.sobe { transform: translateY(50px); }
+    .revelar.esquerda { transform: translateX(-60px); }
+    .revelar.direita { transform: translateX(60px); }
+    .revelar.zoom { transform: scale(.85); }
+    .revelar.vira { transform: perspective(1000px) rotateX(65deg) translateY(40px); transform-origin: center top; }
+    .revelar.gira { transform: perspective(1000px) rotateY(-75deg) scale(.9); transform-origin: left center; }
+    .revelar.esquerda3d { transform: perspective(1000px) rotateY(35deg) translateX(-80px); }
+    .revelar.direita3d { transform: perspective(1000px) rotateY(-35deg) translateX(80px); }
+    .revelar.visivel { opacity: 1; transform: none; }
+
+    /* ===== Números ===== */
+    .numeros { background: var(--preto); padding: 60px 6%; border-bottom: 1px solid rgba(201,160,74,.2); }
+    .numeros .container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; text-align: center; }
+    .numero strong { display: block; font-family: "Impact", sans-serif; font-weight: 400; font-size: clamp(2.2rem, 5vw, 3.2rem); color: var(--dourado); line-height: 1.1; }
+    .numero span { font-size: .95rem; letter-spacing: 1px; text-transform: uppercase; opacity: .85; }
+
+    /* ===== Sobre ===== */
+    .sobre { background: var(--verde); }
+    .sobre-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .sobre-foto { display: flex; justify-content: center; }
+    .moldura { position: relative; width: 100%; max-width: 440px; }
+    .moldura::before {
+      content: ""; position: absolute; inset: 18px -18px -18px 18px;
+      border: 2px solid var(--dourado); z-index: 0; transition: inset .5s;
+    }
+    .moldura:hover::before { inset: 8px -8px -8px 8px; }
+    .moldura img { position: relative; z-index: 1; width: 100%; aspect-ratio: 4/5; object-fit: cover; box-shadow: 0 20px 40px rgba(0,0,0,.4); }
+    .sobre-texto p { margin-bottom: 18px; font-size: 1.05rem; }
+    .selo {
+      display: inline-block; margin-top: 10px; padding: 10px 22px;
+      border: 1px solid var(--dourado); color: var(--dourado-claro);
+      font-family: "Impact", sans-serif; letter-spacing: 2px;
+    }
+
+    /* ===== Serviços ===== */
+    .servicos { background: var(--preto); }
+    .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .card {
+      position: relative; transform-style: preserve-3d;
+      background: var(--verde-escuro); border: 1px solid rgba(201, 160, 74, 0.35);
+      padding: 38px 26px; text-align: center;
+      transition: transform .4s, border-color .4s, box-shadow .4s;
+    }
+    .card::before {
+      content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 3px;
+      background: var(--dourado); transform: scaleX(0); transition: transform .4s;
+    }
+    .card:hover { transform: translateY(-10px); border-color: var(--dourado); box-shadow: 0 18px 40px rgba(0,0,0,.5); }
+    .card:hover::before { transform: scaleX(1); }
+    .card .icone {
+      font-size: 2.3rem; margin-bottom: 16px; display: inline-block;
+      filter: grayscale(1) sepia(1) saturate(2.5) brightness(1.05);
+      transform: translateZ(30px);
+      transition: transform .5s;
+    }
+    .card:hover .icone { transform: translateZ(70px) rotateY(360deg) scale(1.15); }
+    .card h3 { color: var(--dourado-claro); font-size: 1.2rem; margin-bottom: 10px; transform: translateZ(40px); }
+    .card p { font-size: 0.96rem; opacity: 0.9; transform: translateZ(20px); }
+    .card .brilho3d {
+      position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
+      background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(232,199,122,.22), transparent 55%);
+    }
+    .card:hover .brilho3d { opacity: 1; }
+
+    /* ===== Galeria ===== */
+    .galeria { background: var(--verde-escuro); }
+    .grade {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      grid-auto-rows: 240px; gap: 16px;
+    }
+    .grade figure { position: relative; overflow: hidden; cursor: zoom-in; border: 1px solid rgba(201,160,74,.4); }
+    .grade figure.alta { grid-row: span 2; }
+    .grade figure.larga { grid-column: span 2; }
+    .grade img { width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform .8s ease, filter .6s; filter: grayscale(.25); }
+    .grade figure:hover img { transform: scale(1.1); filter: none; }
+    .grade figcaption {
+      position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 16px;
+      background: linear-gradient(transparent, rgba(0,0,0,.85));
+      color: var(--dourado-claro); font-size: .9rem; font-style: italic;
+      transform: translateY(100%); transition: transform .4s;
+    }
+    .grade figure:hover figcaption { transform: none; }
+    .nota-fotos { text-align: center; margin-top: 22px; font-size: .8rem; opacity: .6; }
+
+    /* Lightbox */
+    #lightbox {
+      position: fixed; inset: 0; z-index: 90; background: rgba(0,0,0,.92);
+      display: flex; align-items: center; justify-content: center; padding: 30px;
+      opacity: 0; visibility: hidden; transition: opacity .35s, visibility .35s; cursor: zoom-out;
+    }
+    #lightbox.aberto { opacity: 1; visibility: visible; }
+    #lightbox img { max-width: 92vw; max-height: 88vh; border: 2px solid var(--dourado); transform: scale(.85); transition: transform .4s; }
+    #lightbox.aberto img { transform: none; }
+
+    /* ===== Contato ===== */
+    .contato { background: var(--branco); color: var(--preto); }
+    .contato .titulo h2 { color: var(--verde); }
+    .contato .titulo small { color: var(--verde); }
+    .contato .titulo span { background: var(--verde); }
+    .info { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; text-align: center; }
+    .info div { padding: 28px 18px; border: 2px solid var(--verde); background: #fff; transition: transform .35s, background .35s, color .35s; }
+    .info div:hover { transform: translateY(-6px); background: var(--verde); color: var(--branco); }
+    .info div:hover h3, .info div:hover a { color: var(--dourado-claro); }
+    .info h3 { color: var(--verde); font-size: 1.1rem; margin-bottom: 8px; transition: color .35s; }
+    .info a { color: var(--verde); font-weight: bold; }
+    .info small { display: block; margin-top: 6px; opacity: 0.7; }
+    .contato .centro { text-align: center; margin-top: 40px; }
+    .contato .btn { background: var(--verde); border-color: var(--verde); color: var(--branco); }
+    .contato .btn:hover { background: transparent; color: var(--verde); }
+
+    footer { background: var(--preto); text-align: center; padding: 34px 6%; border-top: 3px solid var(--dourado); font-size: 0.9rem; }
+    footer strong { color: var(--dourado); font-family: "Impact", sans-serif; letter-spacing: 2px; font-weight: 400; }
+
+    /* Botão flutuante WhatsApp */
+    .whats {
+      position: fixed; right: 22px; bottom: 22px; z-index: 60;
+      width: 58px; height: 58px; border-radius: 50%;
+      background: var(--verde); border: 2px solid var(--dourado);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 20px rgba(0,0,0,.45);
+      transform: scale(0); transition: transform .4s cubic-bezier(.2,.9,.3,1.4);
+    }
+    body.pronto .whats { transform: scale(1); transition-delay: 1.4s; }
+    .whats::after {
+      content: ""; position: absolute; inset: -2px; border-radius: 50%;
+      border: 2px solid var(--dourado); animation: pulso 2s infinite;
+    }
+    @keyframes pulso { from { transform: scale(1); opacity: .8; } to { transform: scale(1.6); opacity: 0; } }
+    .whats svg { width: 28px; height: 28px; fill: var(--dourado-claro); }
+
+    @media (max-width: 1100px) { .poste { display: none; } }
+    @media (max-width: 900px) {
+      .cards, .info { grid-template-columns: repeat(2, 1fr); }
+      .grade { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 200px; }
+    }
+    @media (max-width: 700px) {
+      .sobre-grid { grid-template-columns: 1fr; gap: 50px; }
+      .sobre-texto { text-align: center; }
+      nav a { margin-left: 12px; font-size: 0.72rem; }
+      .brand span { display: none; }
+      section { padding: 75px 6%; }
+      .cards, .info { grid-template-columns: 1fr; }
+      .grade { grid-template-columns: 1fr; grid-auto-rows: 240px; }
+      .grade figure.alta { grid-row: span 1; }
+      .grade figure.larga { grid-column: span 1; }
+      .numeros .container { grid-template-columns: 1fr; gap: 28px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .revelar, .entra { opacity: 1 !important; transform: none !important; }
+      .moeda { transform: none !important; }
+    }
+  </style>
+</head>
+<body class="carregando">
+
+  <!-- Tela de abertura -->
+  <div id="abertura" aria-hidden="true">
+    <div class="abertura-logo"><img src="images/logo-circulo.png" alt=""></div>
+    <div class="abertura-texto">BARBEARIA CLÁSSICA</div>
+    <div class="abertura-barra"><span></span></div>
+  </div>
+
+  <header id="topo">
+    <div class="header-inner">
+      <a class="brand" href="#inicio">
+        <img src="images/logo-circulo.png" alt="Logo Sr. Masena">
+        <span>SR. MASENA</span>
+      </a>
+      <nav>
+        <a href="#sobre">Sobre</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero-fundo"></div>
+    <div class="poste esq" aria-hidden="true"><div class="poste-topo"></div><div class="poste-tubo"></div><div class="poste-base"></div></div>
+    <div class="poste dir" aria-hidden="true"><div class="poste-topo"></div><div class="poste-tubo"></div><div class="poste-base"></div></div>
+    <div class="logo-3d entra">
+      <div class="moeda" id="moeda">
+        <span class="borda b3"></span><span class="borda b2"></span><span class="borda b1"></span>
+        <img src="images/logo-circulo.png" alt="Sr. Masena Barbearia Clássica - Desde 2011">
+        <span class="luz"></span>
+      </div>
+    </div>
+    <h1 class="entra d2">Barbearia <em>clássica</em> em Pinhais</h1>
+    <p class="tagline entra d3">Tradição, estilo e respeito pelo seu visual. Barba, cabelo e bigode feitos na régua.</p>
+    <a class="btn entra d4" href="https://wa.me/5541988416675" target="_blank" rel="noopener">Agende pelo WhatsApp</a>
+    <div class="rolar" aria-hidden="true"></div>
+  </section>
+  <div class="listras"></div>
+
+  <!-- NÚMEROS -->
+  <div class="numeros">
+    <div class="container">
+      <div class="numero revelar vira"><strong><span class="contador" data-alvo="15">0</span>+</strong><span>anos de tradição</span></div>
+      <div class="numero revelar vira" style="--atraso:.15s"><strong><span class="contador" data-alvo="2011">1990</span></strong><span>desde</span></div>
+      <div class="numero revelar vira" style="--atraso:.3s"><strong>100%</strong><span>na régua</span></div>
+    </div>
+  </div>
+
+  <!-- SOBRE -->
+  <section class="sobre" id="sobre">
+    <div class="container">
+      <div class="titulo revelar vira"><small>Nossa história</small><h2>Sobre a barbearia</h2><span></span></div>
+      <div class="sobre-grid">
+        <div class="sobre-foto revelar esquerda3d">
+          <div class="moldura" data-tilt><img src="images/salao.jpg" alt="Interior da barbearia Sr. Masena"></div>
+        </div>
+        <div class="sobre-texto revelar direita3d">
+          <p>Há mais de 15 anos elevando o padrão em Pinhais. A <strong>Sr. Masena</strong> é uma barbearia clássica, aberta desde 2011, com cortes impecáveis e atendimento de respeito.</p>
+          <p>Nosso espaço une o ambiente tradicional das barbearias ao acabamento moderno: cadeiras de barbeiro, ferramentas de qualidade e um atendimento feito com calma, do primeiro corte ao último detalhe.</p>
+          <p>Cada cliente sai daqui com a barba alinhada, o corte no ponto e aquele visual de quem sabe o que quer.</p>
+          <span class="selo">DESDE 2011</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section class="servicos" id="servicos">
+    <div class="container">
+      <div class="titulo revelar vira"><small>O que fazemos</small><h2>Serviços</h2><span></span></div>
+      <div class="cards">
+        <div class="card revelar vira" data-tilt>
+          <span class="brilho3d"></span>
+          <div class="icone">✂️</div>
+          <h3>Corte Clássico</h3>
+          <p>Corte masculino com acabamento preciso na navalha e na máquina.</p>
+        </div>
+        <div class="card revelar vira" data-tilt style="--atraso:.12s">
+          <span class="brilho3d"></span>
+          <div class="icone">🪒</div>
+          <h3>Barba Completa</h3>
+          <p>Modelagem, toalha quente e navalha para deixar a barba alinhada.</p>
+        </div>
+        <div class="card revelar vira" data-tilt style="--atraso:.24s">
+          <span class="brilho3d"></span>
+          <div class="icone">👑</div>
+          <h3>Corte + Barba</h3>
+          <p>O pacote completo para sair renovado do começo ao fim.</p>
+        </div>
+        <div class="card revelar vira" data-tilt style="--atraso:.36s">
+          <span class="brilho3d"></span>
+          <div class="icone">⚜️</div>
+          <h3>Acabamento</h3>
+          <p>Sobrancelha, pezinho e finalização com produtos de qualidade.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIA -->
+  <section class="galeria" id="galeria">
+    <div class="container">
+      <div class="titulo revelar vira"><small>Ambiente e estilo</small><h2>Galeria</h2><span></span></div>
+      <div class="grade">
+        <figure class="alta revelar gira" data-tilt>
+          <img src="images/salao.jpg" alt="Salão da Sr. Masena">
+          <figcaption>Nosso salão em Pinhais</figcaption>
+        </figure>
+        <figure class="revelar gira" data-tilt style="--atraso:.1s">
+          <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=900&q=80&auto=format&fit=crop" alt="Barbeiro usando navalha">
+          <figcaption>Acabamento na navalha</figcaption>
+        </figure>
+        <figure class="revelar gira" data-tilt style="--atraso:.2s">
+          <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=900&q=80&auto=format&fit=crop" alt="Máquinas, tesoura e pente de barbeiro">
+          <figcaption>Ferramentas de qualidade</figcaption>
+        </figure>
+        <figure class="larga revelar gira" data-tilt style="--atraso:.1s">
+          <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=1200&q=80&auto=format&fit=crop" alt="Cadeira de barbeiro clássica">
+          <figcaption>Cadeiras clássicas de barbeiro</figcaption>
+        </figure>
+        <figure class="revelar gira" data-tilt>
+          <img src="https://images.unsplash.com/photo-1517832606299-7ae9b720a186?w=900&q=80&auto=format&fit=crop" alt="Barba sendo aparada com tesoura">
+          <figcaption>Barba na régua</figcaption>
+        </figure>
+        <figure class="revelar gira" data-tilt style="--atraso:.1s">
+          <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=900&q=80&auto=format&fit=crop" alt="Cliente na cadeira do barbeiro">
+          <figcaption>Atendimento sem pressa</figcaption>
+        </figure>
+        <figure class="revelar gira" data-tilt style="--atraso:.2s">
+          <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=900&q=80&auto=format&fit=crop" alt="Barbeiro finalizando o corte">
+          <figcaption>Finalização caprichada</figcaption>
+        </figure>
+      </div>
+      <p class="nota-fotos">Algumas fotos são ilustrativas (Unsplash).</p>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section class="contato" id="contato">
+    <div class="container">
+      <div class="titulo revelar vira"><small>Fale com a gente</small><h2>Agende seu horário</h2><span></span></div>
+      <div class="info">
+        <div class="revelar vira" data-tilt>
+          <h3>Instagram</h3>
+          <a href="https://www.instagram.com/barbearia.masena" target="_blank" rel="noopener">@barbearia.masena</a>
+          <small>Cortes e novidades</small>
+        </div>
+        <div class="revelar vira" data-tilt style="--atraso:.1s">
+          <h3>WhatsApp</h3>
+          <a href="https://wa.me/5541988416675" target="_blank" rel="noopener">(41) 98841-6675</a>
+          <small>Agendamento rápido</small>
+        </div>
+        <div class="revelar vira" data-tilt style="--atraso:.2s">
+          <h3>Endereço</h3>
+          <p>Pinhais/PR</p>
+          <small>Endereço completo a confirmar</small>
+        </div>
+        <div class="revelar vira" data-tilt style="--atraso:.3s">
+          <h3>Horário</h3>
+          <p>Consulte pelo WhatsApp</p>
+          <small>Horário a confirmar</small>
+        </div>
+      </div>
+      <div class="centro revelar zoom">
+        <a class="btn" href="https://wa.me/5541988416675" target="_blank" rel="noopener">Quero agendar agora</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <strong>SR. MASENA BARBEARIA CLÁSSICA</strong><br>
+    Desde 2011 · Pinhais/PR · <a href="https://www.instagram.com/barbearia.masena" target="_blank" rel="noopener">@barbearia.masena</a>
+  </footer>
+
+  <!-- WhatsApp flutuante -->
+  <a class="whats" href="https://wa.me/5541988416675" target="_blank" rel="noopener" aria-label="Agendar pelo WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.3-.3-.4-.5-.5z"/></svg>
+  </a>
+
+  <!-- Lightbox -->
+  <div id="lightbox"><img src="" alt=""></div>
+
+  <script>
+    // Abertura: espera a página carregar (mínimo 1,6s) e libera as animações
+    (function () {
+      const inicio = Date.now();
+      function liberar() {
+        const espera = Math.max(0, 1700 - (Date.now() - inicio));
+        setTimeout(function () {
+          document.getElementById('abertura').classList.add('sair');
+          document.body.classList.remove('carregando');
+          document.body.classList.add('pronto');
+        }, espera);
+      }
+      if (document.readyState === 'complete') liberar();
+      else window.addEventListener('load', liberar);
+      setTimeout(liberar, 4000); // segurança caso alguma imagem demore
+    })();
+
+    // Cabeçalho muda ao rolar
+    const topo = document.getElementById('topo');
+    window.addEventListener('scroll', function () {
+      topo.classList.toggle('rolado', window.scrollY > 60);
+    }, { passive: true });
+
+    // Revelar elementos ao rolar
+    const observador = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('visivel');
+        e.target.querySelectorAll('.contador').forEach(contar);
+        observador.unobserve(e.target);
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.revelar').forEach(function (el) { observador.observe(el); });
+
+    // Contadores numéricos
+    function contar(el) {
+      const alvo = +el.dataset.alvo, de = +el.textContent, dur = 1600, t0 = performance.now();
+      function passo(t) {
+        const p = Math.min(1, (t - t0) / dur), suave = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(de + (alvo - de) * suave);
+        if (p < 1) requestAnimationFrame(passo);
+      }
+      requestAnimationFrame(passo);
+    }
+
+    // ===== Efeitos 3D com o mouse (só em computador e sem "reduzir movimento") =====
+    const comMouse = matchMedia('(hover: hover) and (pointer: fine)').matches &&
+                     !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (comMouse) {
+      // Logo-moeda inclina seguindo o mouse em todo o topo
+      const hero = document.querySelector('.hero'), moeda = document.getElementById('moeda');
+      hero.addEventListener('mousemove', function (e) {
+        const r = hero.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        moeda.style.setProperty('--ry', (x * 36) + 'deg');
+        moeda.style.setProperty('--rx', (-y * 30) + 'deg');
+        moeda.style.setProperty('--gx', (50 + x * 80) + '%');
+        moeda.style.setProperty('--gy', (50 + y * 80) + '%');
+      });
+      hero.addEventListener('mouseleave', function () {
+        ['--rx', '--ry'].forEach(function (p) { moeda.style.setProperty(p, '0deg'); });
+      });
+
+      // Cartões, fotos e moldura inclinam em 3D
+      document.querySelectorAll('[data-tilt]').forEach(function (el) {
+        const max = el.matches('figure, .moldura') ? 10 : 14;
+        el.addEventListener('mouseenter', function () { el.style.transition = 'transform .15s ease-out'; });
+        el.addEventListener('mousemove', function (e) {
+          const r = el.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+          el.style.transform = 'perspective(900px) rotateX(' + ((0.5 - y) * max) + 'deg) rotateY(' + ((x - 0.5) * max) + 'deg) translateY(-8px) scale(1.02)';
+          el.style.setProperty('--gx', (x * 100) + '%');
+          el.style.setProperty('--gy', (y * 100) + '%');
+        });
+        el.addEventListener('mouseleave', function () {
+          el.style.transition = 'transform .6s cubic-bezier(.2,.8,.2,1)';
+          el.style.transform = '';
+        });
+      });
+    }
+
+    // Lightbox da galeria
+    const lb = document.getElementById('lightbox'), lbImg = lb.querySelector('img');
+    document.querySelectorAll('.grade figure').forEach(function (f) {
+      f.addEventListener('click', function () {
+        const img = f.querySelector('img');
+        lbImg.src = img.src.replace(/w=\d+/, 'w=1600');
+        lbImg.alt = img.alt;
+        lb.classList.add('aberto');
+      });
+    });
+    lb.addEventListener('click', function () { lb.classList.remove('aberto'); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') lb.classList.remove('aberto'); });
+  </script>
+</body>
+</html>
